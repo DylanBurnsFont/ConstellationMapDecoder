@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>BrailleDecoderWindow</class>
+ <widget class="QMainWindow" name="BrailleDecoderWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>460</width>
+    <height>480</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Braille Decoder (2 Letters)</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_main">
+    <property name="leftMargin"><number>16</number></property>
+    <property name="topMargin"><number>16</number></property>
+    <property name="rightMargin"><number>16</number></property>
+    <property name="bottomMargin"><number>16</number></property>
+
+    <item>
+     <widget class="QLabel" name="labelTitle">
+      <property name="text">
+       <string>Braille Input — 2 Letters</string>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>14</pointsize>
+        <weight>75</weight>
+        <bold>true</bold>
+       </font>
+      </property>
+     </widget>
+    </item>
+
+    <item>
+     <widget class="QGroupBox" name="groupBoxCells">
+      <property name="title">
+       <string>Dot Pattern (4 columns × 3 rows = 2 cells)</string>
+      </property>
+      <layout class="QGridLayout" name="gridLayoutDots">
+       <property name="horizontalSpacing"><number>24</number></property>
+       <property name="verticalSpacing"><number>12</number></property>
+
+       <!-- Letter 1: columns 0-1, dots 1/4, 2/5, 3/6 -->
+       <item row="0" column="0">
+        <widget class="QCheckBox" name="chkL1Dot1">
+         <property name="text"><string>1</string></property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QCheckBox" name="chkL1Dot4">
+         <property name="text"><string>4</string></property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QCheckBox" name="chkL1Dot2">
+         <property name="text"><string>2</string></property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QCheckBox" name="chkL1Dot5">
+         <property name="text"><string>5</string></property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QCheckBox" name="chkL1Dot3">
+         <property name="text"><string>3</string></property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QCheckBox" name="chkL1Dot6">
+         <property name="text"><string>6</string></property>
+        </widget>
+       </item>
+
+       <!-- Spacer column between the two cells -->
+       <item row="0" column="2">
+        <spacer name="spacerBetweenCells0">
+         <property name="orientation"><enum>Qt::Horizontal</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>30</width><height>20</height></size></property>
+        </spacer>
+       </item>
+
+       <!-- Letter 2: columns 3-4, dots 1/4, 2/5, 3/6 -->
+       <item row="0" column="3">
+        <widget class="QCheckBox" name="chkL2Dot1">
+         <property name="text"><string>1</string></property>
+        </widget>
+       </item>
+       <item row="0" column="4">
+        <widget class="QCheckBox" name="chkL2Dot4">
+         <property name="text"><string>4</string></property>
+        </widget>
+       </item>
+       <item row="1" column="3">
+        <widget class="QCheckBox" name="chkL2Dot2">
+         <property name="text"><string>2</string></property>
+        </widget>
+       </item>
+       <item row="1" column="4">
+        <widget class="QCheckBox" name="chkL2Dot5">
+         <property name="text"><string>5</string></property>
+        </widget>
+       </item>
+       <item row="2" column="3">
+        <widget class="QCheckBox" name="chkL2Dot3">
+         <property name="text"><string>3</string></property>
+        </widget>
+       </item>
+       <item row="2" column="4">
+        <widget class="QCheckBox" name="chkL2Dot6">
+         <property name="text"><string>6</string></property>
+        </widget>
+       </item>
+
+      </layout>
+     </widget>
+    </item>
+
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_labels">
+      <item>
+       <widget class="QLabel" name="labelCell1Tag">
+        <property name="text"><string>Letter 1</string></property>
+        <property name="alignment"><set>Qt::AlignCenter</set></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="labelCell2Tag">
+        <property name="text"><string>Letter 2</string></property>
+        <property name="alignment"><set>Qt::AlignCenter</set></property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+
+    <item>
+     <layout class="QHBoxLayout" name="horizontalLayout_actions">
+      <item>
+       <widget class="QPushButton" name="btnDecode">
+        <property name="text"><string>Decode</string></property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnClear">
+        <property name="text"><string>Clear</string></property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+
+    <item>
+     <widget class="QLabel" name="labelOutputTitle">
+      <property name="text">
+       <string>Decoded Output (up to 3 letters)</string>
+      </property>
+      <property name="font">
+       <font>
+        <weight>75</weight>
+        <bold>true</bold>
+       </font>
+      </property>
+     </widget>
+    </item>
+
+    <item>
+     <widget class="QLineEdit" name="lineEditOutput">
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+      <property name="minimumSize">
+       <size><width>120</width><height>0</height></size>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>20</pointsize>
+       </font>
+      </property>
+      <property name="maxLength">
+       <number>3</number>
+      </property>
+     </widget>
+    </item>
+
+    <item>
+     <widget class="QLabel" name="labelStatus">
+      <property name="text">
+       <string>Ready</string>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: gray;</string>
+      </property>
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect><x>0</x><y>0</y><width>460</width><height>22</height></rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
